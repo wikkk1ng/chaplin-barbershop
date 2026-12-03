@@ -62,16 +62,19 @@
 .hero-kicker i { width: .25rem; height: .25rem; flex: none; background: var(--brass); transform: rotate(45deg); }
 .hero-composition {
   --hero-hat-width: clamp(9rem, min(29vw, 30.5svh), 22rem);
-  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
+  padding-top: calc(var(--hero-hat-width) * .52);
   margin-block: clamp(.65rem, 1.8svh, 1.55rem) clamp(.85rem, 2svh, 1.7rem);
 }
-.hero-heading {
+.hero-type-parallax {
   position: relative;
+  font-size: clamp(5rem, min(26.5vw, 36.5svh), 34rem);
+}
+.hero-heading {
   color: #ede4d1;
-  font: 700 clamp(5rem, min(26.5vw, 36.5svh), 34rem)/.87 var(--display);
+  font: 700 1em/.87 var(--display);
   letter-spacing: -.075em;
   text-align: center;
   white-space: nowrap;
@@ -84,17 +87,22 @@
 }
 .hero-letter { display: block; }
 .hero-hat-position {
-  position: relative;
+  position: absolute;
   z-index: 2;
-  width: var(--hero-hat-width);
-  margin-block: calc(var(--hero-hat-width) * -.06) calc(var(--hero-hat-width) * -.07);
+  top: .11em;
+  left: 68.5%;
+  width: calc(var(--hero-hat-width) * 1.07);
+  /* The brim rests on the top of the L's upright. */
+  translate: -39% -92%;
+  rotate: 27deg;
+  transform-origin: 39% 92%;
   pointer-events: none;
 }
-.hero-hat-scroll { transform-origin: 50% 65%; }
+.hero-hat-parallax, .hero-hat-scroll { transform-origin: 39% 92%; }
 .hero-hat-lift {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 1.1rem .7rem #090808a8) drop-shadow(0 .3rem .1rem #09080862);
+  filter: drop-shadow(0 .5rem .5rem #0908089e) drop-shadow(0 .16rem .1rem #09080896);
 }
 .hero-copy { position: relative; z-index: 3; text-align: center; }
 .hero-tagline {
@@ -189,7 +197,7 @@
 @media (max-width: 899px) {
   .hero-card { min-height: max(40rem, 100svh); padding: 6.75rem var(--gutter) 5.4rem; }
   .hero-composition { --hero-hat-width: clamp(8.2rem, min(42vw, 24svh), 14rem); margin-block: clamp(.9rem, 3.2svh, 2rem) clamp(1.1rem, 3.5svh, 2rem); }
-  .hero-heading { font-size: clamp(5rem, 27.4vw, 15.2rem); }
+  .hero-type-parallax { font-size: clamp(5rem, 27.4vw, 15.2rem); }
   .hero-ornament { width: min(92vw, 37rem); height: min(55svh, 76vw); }
   .hero-decoration-parallax { padding-top: max(10rem, 18svh); }
 }

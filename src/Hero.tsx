@@ -64,14 +64,14 @@ export function Hero() {
             <span>УЛЬЯНОВСК</span>
           </div>
           <div className="hero-composition">
-            <div className="hero-hat-position" aria-hidden="true">
-              <div className="hero-hat-parallax">
-                <div className="hero-hat-scroll">
-                  <img className="hero-hat-lift" src="/assets/hero/bowler.svg" alt="" width="1000" height="670" fetchPriority="high" />
+            <div className="hero-type-parallax">
+              <div className="hero-hat-position" aria-hidden="true">
+                <div className="hero-hat-parallax">
+                  <div className="hero-hat-scroll">
+                    <img className="hero-hat-lift" src="/assets/hero/bowler.svg" alt="" width="1000" height="670" fetchPriority="high" />
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className="hero-type-parallax">
               <h1 className="hero-heading" id="hero-title" aria-label="CHAPLIN Barbershop">
                 <span className="hero-lettermask" aria-hidden="true">
                   {'CHAPLIN'.split('').map(letter => <span className="hero-letter" key={letter}>{letter}</span>)}

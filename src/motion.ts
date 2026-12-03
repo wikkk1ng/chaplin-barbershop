@@ -50,10 +50,10 @@ export function mountHeroMotion(stage: HTMLElement) {
         invalidateOnRefresh: true,
       },
     })
-      .to('.hero-hat-scroll', { yPercent: -14, rotation: -13, duration: 0.2 }, 0)
+      .to('.hero-hat-scroll', { xPercent: 5, yPercent: 3, rotation: 8, duration: 0.2 }, 0)
       .to('.hero-heading', { yPercent: -4, scale: 1.025, duration: 0.2 }, 0)
       .to('.hero-copy, .hero-endline', { autoAlpha: 0, y: -16, duration: 0.2 }, 0)
-      .to('.hero-hat-scroll', { yPercent: -143, rotation: -22, autoAlpha: 0, duration: 0.23 }, 0.2)
+      .to('.hero-hat-scroll', { xPercent: 42, yPercent: 68, rotation: 26, autoAlpha: 0, duration: 0.23 }, 0.2)
       .to('.hero-heading', { scale: 1.39, yPercent: -12, autoAlpha: 0, duration: 0.23 }, 0.2)
       .to('.hero-kicker, .hero-ornament', { autoAlpha: 0, duration: 0.22 }, 0.18)
       .to(iris, { clipPath: 'circle(9% at 50% 46%)', duration: 0.19 }, 0.21)
@@ -64,16 +64,12 @@ export function mountHeroMotion(stage: HTMLElement) {
     const hat = stage.querySelector<HTMLElement>('.hero-hat-parallax')!
     const wordmark = stage.querySelector<HTMLElement>('.hero-type-parallax')!
     const ornaments = stage.querySelector<HTMLElement>('.hero-decoration-parallax')!
-    const moveHatX = gsap.quickTo(hat, 'x', { duration: 0.75, ease: 'power3.out' })
-    const moveHatY = gsap.quickTo(hat, 'y', { duration: 0.75, ease: 'power3.out' })
     const tiltHat = gsap.quickTo(hat, 'rotation', { duration: 0.85, ease: 'power3.out' })
     const moveWordX = gsap.quickTo(wordmark, 'x', { duration: 0.8, ease: 'power3.out' })
     const moveWordY = gsap.quickTo(wordmark, 'y', { duration: 0.8, ease: 'power3.out' })
     const moveOrnamentX = gsap.quickTo(ornaments, 'x', { duration: 0.9, ease: 'power3.out' })
 
     function move(x: number, y: number) {
-      moveHatX(x * 16)
-      moveHatY(y * 6)
       tiltHat(x * 2)
       moveWordX(x * -6)
       moveWordY(y * -2)
