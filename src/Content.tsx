@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react"
 import gsap from "gsap"
 import ScrollTrigger from "gsap/ScrollTrigger"
-import { aboutImages, barbers, business, reviews, services, type EditorialImage } from "./data/content"
+import { aboutImages, assetBaseUrl, barbers, business, reviews, services, type EditorialImage } from "./data/content"
 import "./Content.css"
 
 gsap.registerPlugin(ScrollTrigger)
@@ -311,7 +311,7 @@ export function BookingCTA() {
   return (
     <section className="chapter booking-chapter" id="booking" data-theme="dark" ref={section} aria-labelledby="booking-title">
       <div className="booking-aperture" aria-hidden="true">
-        <img className="booking-hat" src="/assets/hero/bowler.svg" alt="" width="1000" height="670" loading="lazy" decoding="async" />
+        <img className="booking-hat" src={`${assetBaseUrl}hero/bowler.svg`} alt="" width="1000" height="670" loading="lazy" decoding="async" />
       </div>
       <div className="chapter-shell booking-copy">
         <h2 className="chapter-title" id="booking-title">Запись <em>в CHAPLIN</em></h2>
@@ -340,7 +340,7 @@ export function Contacts() {
         </div>
         <figure className="contact-map">
           <a className="route-tile" href={business.routeUrl} aria-label={"Построить маршрут до CHAPLIN, " + business.city + ", " + business.address}>
-            <img className="route-sketch" src="/assets/brand/route-map.svg" alt="" width="640" height="405" loading="lazy" decoding="async" />
+            <img className="route-sketch" src={`${assetBaseUrl}brand/route-map.svg`} alt="" width="640" height="405" loading="lazy" decoding="async" />
             <span className="route-action">Построить маршрут <Arrow diagonal /></span>
           </a>
           <figcaption><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href={business.mapUrl} className="chapter-text-link">Яндекс Карты <Arrow diagonal /></a></figcaption>

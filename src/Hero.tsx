@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { business, irisImage } from './data/content'
+import { assetBaseUrl, business, irisImage } from './data/content'
 import { mountHeroMotion } from './motion'
 
 export function Aperture({ className }: { className?: string }) {
@@ -68,7 +68,7 @@ export function Hero() {
               <div className="hero-hat-position" aria-hidden="true">
                 <div className="hero-hat-parallax">
                   <div className="hero-hat-scroll">
-                    <img className="hero-hat-lift" src="/assets/hero/bowler.svg" alt="" width="1000" height="670" fetchPriority="high" />
+                    <img className="hero-hat-lift" src={`${assetBaseUrl}hero/bowler.svg`} alt="" width="1000" height="670" fetchPriority="high" />
                   </div>
                 </div>
               </div>

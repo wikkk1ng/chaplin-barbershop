@@ -51,6 +51,8 @@ export type Review = {
   sourceUrl: string
 }
 
+export const assetBaseUrl = `${import.meta.env.BASE_URL}assets/`
+
 export const business = {
   name: 'CHAPLIN Barbershop',
   city: 'Ульяновск',
@@ -91,8 +93,8 @@ function chaplinPhoto(
   const width = widths[widths.length - 1]
 
   return {
-    src: `/assets/${path}-${width}.webp`,
-    srcSet: widths.map(size => `/assets/${path}-${size}.webp ${size}w`).join(', '),
+    src: `${assetBaseUrl}${path}-${width}.webp`,
+    srcSet: widths.map(size => `${assetBaseUrl}${path}-${size}.webp ${size}w`).join(', '),
     alt,
     width,
     height,
