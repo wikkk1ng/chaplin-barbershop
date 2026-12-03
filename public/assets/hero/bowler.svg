@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="670" viewBox="0 0 1000 670">
+  <defs>
+    <linearGradient id="brim" x1="0" x2=".95" y1=".1" y2=".92" gradientUnits="objectBoundingBox">
+      <stop stop-color="#4f4a44"/><stop offset=".18" stop-color="#242222"/><stop offset=".56" stop-color="#111112"/><stop offset=".82" stop-color="#191818"/><stop offset="1" stop-color="#595047"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#464038"/><stop offset=".25" stop-color="#252322"/><stop offset=".58" stop-color="#100f10"/><stop offset=".78" stop-color="#09090a"/><stop offset="1" stop-color="#39322b"/>
+    </linearGradient>
+    <radialGradient id="felt" cx=".28" cy=".2" r=".89">
+      <stop stop-color="#4c4742"/><stop offset=".24" stop-color="#353332"/><stop offset=".51" stop-color="#201e20"/><stop offset=".8" stop-color="#111112"/><stop offset="1" stop-color="#0b0b0c"/>
+    </radialGradient>
+    <linearGradient id="band" x1="0" x2="1" y1=".05" y2=".8" gradientUnits="objectBoundingBox">
+      <stop stop-color="#2f2c29"/><stop offset=".24" stop-color="#1b1a1b"/><stop offset=".63" stop-color="#0b0b0c"/><stop offset="1" stop-color="#1b1918"/>
+    </linearGradient>
+    <linearGradient id="rimLight"><stop stop-color="#a4977f" stop-opacity=".8"/><stop offset=".27" stop-color="#716a62" stop-opacity=".44"/><stop offset=".7" stop-color="#4f463d" stop-opacity=".26"/><stop offset="1" stop-color="#7e6a51" stop-opacity=".65"/></linearGradient>
+    <linearGradient id="shine" x1=".2" x2=".8" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#b8ad96" stop-opacity=".62"/><stop offset=".46" stop-color="#615951" stop-opacity=".22"/><stop offset="1" stop-color="#090909" stop-opacity="0"/></linearGradient>
+    <filter id="feltGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" seed="12" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="in" result="grain"/>
+      <feBlend in="SourceGraphic" in2="grain" mode="soft-light"/>
+    </filter>
+    <pattern id="ribbing" width="3.3" height="3.3" patternUnits="userSpaceOnUse"><path d="M0 .5h3.3" stroke="#978773" stroke-opacity=".14" stroke-width=".45"/></pattern>
+    <path id="crown" d="M223 451C230 397 221 332 238 274c17-60 61-115 117-149 53-32 119-46 182-37 74 9 137 47 176 104 33 49 43 112 53 187l11 83c-33 42-137 69-253 76-138 8-267-30-301-87Z"/>
+    <path id="edge" d="M96 472c12 50 131 103 277 129 104 19 218 19 324-4 108-23 199-78 206-125 2-17-13-33-36-41-34 2-61 20-91 35-71 33-161 52-257 57-122 5-226-12-311-47-46-19-78-42-102-35-9 5-13 17-10 31Z"/>
+    <path id="cloth" d="M226 395c52 34 155 56 280 59 102 2 195-14 267-45l7 64c-44 35-139 64-255 68-126 5-245-26-303-71Z"/>
+  </defs>
+  <g transform="rotate(-12 497 353)">
+    <use href="#edge" fill="url(#rim)" stroke="#0b0a0a" stroke-width="3"/>
+    <path d="M98 467c9 58 196 132 368 141 184 9 393-42 430-126" fill="none" stroke="#0a0909" stroke-width="7" opacity=".8"/>
+    <path d="M102 440c19-20 66-26 126-37 83-15 177-29 280-29 138 0 269 11 345 42 39 15 55 38 44 58-25 43-152 93-298 111-120 14-266-1-362-29-73-21-148-69-137-110 0-2 1-4 2-6Z" fill="url(#brim)" filter="url(#feltGrain)"/>
+    <path d="M102 440c-18 25 36 83 136 116 125 41 288 44 397 26 111-18 234-64 260-108" fill="none" stroke="url(#rimLight)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M111 441c19 29 66 44 148 66 152 40 400 28 532-25 39-16 67-36 83-51" fill="none" stroke="#0e0d0e" stroke-width="18" opacity=".53"/>
+    <use href="#crown" fill="url(#felt)" filter="url(#feltGrain)"/>
+    <path d="M224 418c6-53-4-86 15-145 18-61 61-114 117-148 50-30 113-44 181-37 77 9 139 48 176 103" fill="none" stroke="url(#shine)" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M251 271c22-66 89-131 168-151 30-7 65-10 90-7-100 10-199 69-258 158Z" fill="#aaa195" opacity=".075"/>
+    <use href="#cloth" fill="url(#band)" stroke="#151315" stroke-width="1.5"/>
+    <use href="#cloth" fill="url(#ribbing)"/>
+    <path d="M229 398c55 34 154 55 276 58 104 3 202-17 267-45M224 469c57 44 174 75 293 70 122-5 215-32 258-66" stroke="url(#rimLight)" stroke-width="1.7" fill="none" opacity=".49"/>
+    <path d="M690 448c-2-10 4-16 12-17l55-11c10-3 15 3 17 12l6 36c1 6-2 10-8 12l-58 11c-8 1-15-2-16-9Z" fill="#151415" stroke="#4a4238" stroke-opacity=".55" stroke-width="1.4"/>
+    <path d="m732 427 7 58" stroke="#0b0a0a" stroke-width="6"/><path d="m737 426 7 57" stroke="#6e6253" stroke-opacity=".29" stroke-width="1.2"/>
+  </g>
+</svg>
