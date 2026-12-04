@@ -99,7 +99,7 @@ export function SiteHeader() {
             {navigation.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}
           </nav>
           <div className="header-actions">
-            <a className="header-booking" href={business.bookingUrl} target="_blank" rel="noopener noreferrer">Записаться <span aria-hidden="true">↗</span></a>
+            <a className="header-booking" href={business.bookingUrl} target="_blank" rel="noopener noreferrer">Записаться</a>
             <button type="button" className="menu-toggle" onClick={openMenu} ref={menuToggle} aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
               <span /><span />
             </button>
@@ -120,9 +120,9 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-        <a className="primary-button mobile-menu-booking" href={business.bookingUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>Записаться онлайн <span aria-hidden="true">↗</span></a>
+        <a className="primary-button mobile-menu-booking" href={business.bookingUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>Записаться</a>
       </dialog>
-      <a className="primary-button mobile-booking" ref={mobileBooking} href={business.bookingUrl} target="_blank" rel="noopener noreferrer">Записаться <span aria-hidden="true">↗</span></a>
+      <a className="primary-button mobile-booking" ref={mobileBooking} href={business.bookingUrl} target="_blank" rel="noopener noreferrer">Записаться</a>
     </>
   )
 }

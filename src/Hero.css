@@ -12,7 +12,7 @@
   color: var(--paper);
   background: #10100f;
 }
-.hero-light, .hero-frame, .hero-decoration-parallax, .hero-card::after {
+.hero-light, .hero-decoration-parallax, .hero-card::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -30,16 +30,6 @@
   background: url('/assets/textures/grain.svg') repeat;
   mix-blend-mode: soft-light;
 }
-.hero-frame {
-  z-index: 1;
-  inset: calc(var(--header-height) + .75rem) var(--gutter) 1.65rem;
-  border: 1px solid #b39b722c;
-}
-.hero-frame i { position: absolute; width: .53rem; height: .53rem; border: 1px solid #b39b7299; }
-.hero-frame i:nth-child(1) { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
-.hero-frame i:nth-child(2) { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
-.hero-frame i:nth-child(3) { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
-.hero-frame i:nth-child(4) { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
 .hero-decoration-parallax { z-index: -2; display: grid; justify-items: center; align-items: start; padding-top: 6svh; }
 .hero-ornament { width: min(52vw, 51rem); height: min(63svh, 40vw); stroke: var(--brass); stroke-width: .8; opacity: .19; }
 .hero-kicker {
@@ -129,7 +119,6 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .68rem;
   min-width: 10.1rem;
   min-height: 3.5rem;
   padding: .8rem 1rem;
@@ -140,8 +129,6 @@
   font-weight: 800;
   transition: background-color .22s, border-color .22s;
 }
-.hero-more span { transition: transform .22s; }
-.hero-more:hover span { transform: translateY(3px); }
 .hero-more:hover { background: #e2d4ba; border-color: var(--brass); }
 .hero-more:focus-visible { outline-color: var(--paper); }
 .hero-endline {
@@ -204,7 +191,6 @@
 
 @media (max-width: 540px) {
   .hero-card { justify-content: center; min-height: max(37.5rem, 100svh); padding-top: 6.4rem; padding-bottom: 5.25rem; }
-  .hero-frame { inset: calc(var(--header-height) + .65rem) var(--gutter) 1.3rem; }
   .hero-kicker { gap: .45rem; letter-spacing: .12em; }
   .hero-endline { bottom: 2rem; }
   .hero-aperture { width: 1.24rem; }

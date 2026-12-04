@@ -49,7 +49,6 @@ export function Hero() {
     <section id="top" data-theme="dark" aria-labelledby="hero-title" className="hero">
       <div className="hero-stage" ref={stage}>
         <div className="hero-card">
-          <div className="hero-frame" aria-hidden="true"><i /><i /><i /><i /></div>
           <div className="hero-light" aria-hidden="true" />
           <div className="hero-decoration-parallax" aria-hidden="true">
             <svg className="hero-ornament" viewBox="0 0 620 400" fill="none" preserveAspectRatio="xMidYMid meet">
@@ -83,8 +82,8 @@ export function Hero() {
             <p className="hero-tagline">Стиль вне времени.</p>
             <p className="hero-description">Мужские стрижки, оформление бороды и внимание к деталям. Найди свой стиль в CHAPLIN.</p>
             <div className="hero-actions">
-              <a className="primary-button" href={business.bookingUrl} target="_blank" rel="noopener noreferrer">Записаться <span aria-hidden="true">↗</span></a>
-              <a className="hero-more" href="#about">Узнать больше <span aria-hidden="true">↓</span></a>
+              <a className="primary-button" href={business.bookingUrl} target="_blank" rel="noopener noreferrer">Записаться</a>
+              <a className="hero-more" href="#about">Узнать больше</a>
             </div>
           </div>
           <div className="hero-endline" aria-hidden="true">

@@ -84,14 +84,6 @@
   aspect-ratio: 4 / 3;
 }
 
-.film-sheet .film-frame__expand {
-  top: .55rem;
-  right: .55rem;
-  min-width: 2rem;
-  min-height: 2rem;
-  font-size: 1.15rem;
-}
-
 .film-scene[data-film-layout="cinematic"] .film-scene__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -222,31 +214,10 @@
   object-position: center 43%;
 }
 
-.film-frame__expand {
-  position: absolute;
-  top: .8rem;
-  right: .8rem;
-  display: grid;
-  place-items: center;
-  min-width: 2.75rem;
-  min-height: 2.75rem;
-  border: 1px solid #f0e9da8c;
-  background: #151515c2;
-  color: var(--paper);
-  font-size: 1.4rem;
-  line-height: 1;
-  transition: color .25s ease, background .25s ease;
-}
-
 @media (hover: hover) {
   .film-frame:hover img {
     transform: scale(1.045);
     filter: none;
-  }
-
-  .film-frame:hover .film-frame__expand {
-    color: var(--ink);
-    background: var(--paper);
   }
 }
 
@@ -414,6 +385,13 @@
   justify-self: end;
 }
 
+.film-dialog__controls button {
+  width: auto;
+  padding-inline: .65rem;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
 .film-dialog figure {
   display: grid;
   justify-items: center;
@@ -528,8 +506,7 @@ html:has(.film-dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .film-frame img,
-  .film-frame__expand {
+  .film-frame img {
     transition: none;
   }
 

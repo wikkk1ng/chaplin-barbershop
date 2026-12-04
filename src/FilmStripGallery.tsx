@@ -48,7 +48,6 @@ function FilmFrame({
           loading="lazy"
           decoding="async"
         />
-        <span className="film-frame__expand" aria-hidden="true">+</span>
       </span>
       <span className="film-frame__label">
         <span>
@@ -358,13 +357,13 @@ export function FilmStripGallery() {
           {frameCount > 1 && (
             <div className="film-dialog__controls">
               <button aria-label="Предыдущий кадр" type="button" onClick={() => stepFrame(-1)}>
-                <span aria-hidden="true">‹</span>
+                Предыдущий
               </button>
               <span aria-label={'Кадр ' + (selectedFrame + 1) + ' из ' + frameCount}>
                 {frameNumber(selectedFrame)} / {frameNumber(frameCount - 1)}
               </span>
               <button aria-label="Следующий кадр" type="button" onClick={() => stepFrame(1)}>
-                <span aria-hidden="true">›</span>
+                Следующий
               </button>
             </div>
           )}

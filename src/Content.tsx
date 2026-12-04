@@ -14,14 +14,6 @@ const navLinks = [
   ["Контакты", "#contacts"],
 ]
 
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return (
-    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-      {diagonal ? <path d="M5 19 19 5M7 5h12v12" /> : <path d="M3 12h17m-6-6 6 6-6 6" />}
-    </svg>
-  )
-}
-
 function Photo({ image, sizes }: { image: EditorialImage; sizes: string }) {
   return (
     <img
@@ -171,7 +163,6 @@ export function Services() {
                       <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
                       <span className="service-name">{service.title}</span>
                       <span className="service-price">{priceSummary(service)}</span>
-                      <span className="service-arrow"><Arrow /></span>
                     </button>
                     <div className="service-description" id={"service-" + service.id} hidden={!open}>
                       {service.description && <p>{service.description}</p>}
@@ -194,7 +185,7 @@ export function Services() {
               })}
             </ul>
             <p className="service-price-note">Цены из формы записи DIKIDI.</p>
-            <a className="chapter-button" href={business.bookingUrl}>Выбрать услугу и записаться <Arrow diagonal /></a>
+            <a className="chapter-button" href={business.bookingUrl}>Выбрать услугу и записаться</a>
           </div>
 
           <figure className="service-preview">
@@ -239,7 +230,7 @@ export function Barbers() {
                     <h3>{barber.name}</h3>
                     <p>{barber.role}{barber.experience ? " · " + barber.experience : ""}</p>
                   </div>
-                  <a className="chapter-text-link" href={barber.bookingUrl ?? business.bookingUrl} aria-label={"Записаться к мастеру " + barber.name}>Записаться <Arrow diagonal /></a>
+                  <a className="chapter-text-link" href={barber.bookingUrl ?? business.bookingUrl} aria-label={"Записаться к мастеру " + barber.name}>Записаться</a>
                 </div>
               </li>
             ))}
@@ -255,8 +246,8 @@ export function Barbers() {
               </svg>
             </div>
             <div className="cast-copy">
-              <p>Выберите мастера и посмотрите свободное время в онлайн-записи.</p>
-              <a className="chapter-text-link" href={business.bookingUrl}>Выбрать мастера <Arrow diagonal /></a>
+              <p>Выберите мастера и посмотрите свободное время в DIKIDI.</p>
+              <a className="chapter-text-link" href={business.bookingUrl}>Выбрать мастера</a>
             </div>
           </div>
         )}
@@ -276,12 +267,12 @@ export function Reviews() {
         <h2 className="chapter-title" id="reviews-title">Зрители <em>говорят.</em></h2>
         <figure className="review" aria-live="polite">
           <blockquote><p>«{review.quote}»</p></blockquote>
-          <figcaption><a className="chapter-text-link" href={review.sourceUrl}>{review.author} <Arrow diagonal /></a></figcaption>
+          <figcaption><a className="chapter-text-link" href={review.sourceUrl}>{review.author}</a></figcaption>
         </figure>
         {reviews.length > 1 && <div className="review-controls">
-          <button type="button" aria-label="Предыдущий отзыв" onClick={() => setIndex((index + reviews.length - 1) % reviews.length)}>←</button>
+          <button type="button" aria-label="Предыдущий отзыв" onClick={() => setIndex((index + reviews.length - 1) % reviews.length)}>Предыдущий</button>
           <span>{index + 1} / {reviews.length}</span>
-          <button type="button" aria-label="Следующий отзыв" onClick={() => setIndex((index + 1) % reviews.length)}>→</button>
+          <button type="button" aria-label="Следующий отзыв" onClick={() => setIndex((index + 1) % reviews.length)}>Следующий</button>
         </div>}
       </div>
     </section>
@@ -316,7 +307,7 @@ export function BookingCTA() {
       <div className="chapter-shell booking-copy">
         <h2 className="chapter-title" id="booking-title">Запись <em>в CHAPLIN</em></h2>
         <p>Выберите мастера и время в DIKIDI.</p>
-        <a className="chapter-button" href={business.bookingUrl}>Записаться онлайн <Arrow diagonal /></a>
+        <a className="chapter-button" href={business.bookingUrl}>Записаться</a>
       </div>
     </section>
   )
@@ -334,16 +325,16 @@ export function Contacts() {
             {business.hours && <p>{business.hours}</p>}
           </address>
           <div className="contact-links">
-            <a className="chapter-text-link" href={business.vkUrl}>ВКонтакте <Arrow diagonal /></a>
-            <a className="chapter-text-link" href={business.bookingUrl}>Онлайн-запись <Arrow diagonal /></a>
+            <a className="chapter-text-link" href={business.vkUrl}>ВКонтакте</a>
+            <a className="chapter-text-link" href={business.bookingUrl}>Записаться</a>
           </div>
         </div>
         <figure className="contact-map">
           <a className="route-tile" href={business.routeUrl} aria-label={"Построить маршрут до CHAPLIN, " + business.city + ", " + business.address}>
             <img className="route-sketch" src={`${assetBaseUrl}brand/route-map.svg`} alt="" width="640" height="405" loading="lazy" decoding="async" />
-            <span className="route-action">Построить маршрут <Arrow diagonal /></span>
+            <span className="route-action">Построить маршрут</span>
           </a>
-          <figcaption><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href={business.mapUrl} className="chapter-text-link">Яндекс Карты <Arrow diagonal /></a></figcaption>
+          <figcaption><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a><a href={business.mapUrl} className="chapter-text-link">Яндекс Карты</a></figcaption>
         </figure>
       </div>
     </section>
@@ -359,7 +350,7 @@ export function Footer() {
           <nav aria-label="Навигация в подвале">
             {navLinks.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
           </nav>
-          <a className="chapter-text-link" href={business.bookingUrl}>Записаться <Arrow diagonal /></a>
+          <a className="chapter-text-link" href={business.bookingUrl}>Записаться</a>
         </div>
         <div className="site-end-word" aria-hidden="true">
           {Array.from("CHAPLIN", (letter) => <span key={letter}>{letter}</span>)}
