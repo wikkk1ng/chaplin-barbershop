@@ -79,8 +79,8 @@ export function Hero() {
             </div>
           </div>
           <div className="hero-copy">
-            <p className="hero-tagline">Стиль вне времени.</p>
-            <p className="hero-description">Мужские стрижки, оформление бороды и внимание к деталям. Найди свой стиль в CHAPLIN.</p>
+            <p className="hero-tagline">Найди свой стиль</p>
+            <p className="hero-description">Мужские стрижки и оформление бороды в атмосфере 1920-х годов.</p>
             <div className="hero-actions">
               <a className="primary-button" href={business.bookingUrl} target="_blank" rel="noopener noreferrer">Записаться</a>
               <a className="hero-more" href="#about">Узнать больше</a>

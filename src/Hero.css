@@ -77,18 +77,20 @@
 }
 .hero-letter { display: block; }
 .hero-hat-position {
+  --hero-hat-pivot-x: 61%;
+  --hero-hat-pivot-y: 92%;
   position: absolute;
   z-index: 2;
-  top: .11em;
-  left: 68.5%;
-  width: calc(var(--hero-hat-width) * 1.07);
-  /* The brim rests on the top of the L's upright. */
-  translate: -39% -92%;
+  top: .285em;
+  left: 91%;
+  width: 36%;
+  translate: calc(-1 * var(--hero-hat-pivot-x)) calc(-1 * var(--hero-hat-pivot-y));
   rotate: 27deg;
-  transform-origin: 39% 92%;
   pointer-events: none;
 }
-.hero-hat-parallax, .hero-hat-scroll { transform-origin: 39% 92%; }
+.hero-hat-position, .hero-hat-parallax, .hero-hat-scroll {
+  transform-origin: var(--hero-hat-pivot-x) var(--hero-hat-pivot-y);
+}
 .hero-hat-lift {
   width: 100%;
   height: auto;
