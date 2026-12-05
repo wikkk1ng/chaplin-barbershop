@@ -24,12 +24,6 @@
   line-height: 1.6;
 }
 
-.before-after__source {
-  margin-top: 9px;
-  text-decoration: underline;
-  color: var(--wine);
-}
-
 .before-after__figure {
   width: min(100%, 520px);
   justify-self: end;

@@ -32,9 +32,6 @@ export function BeforeAfter() {
             Завивка <em>до и после</em>
           </h2>
           <p>{beforeAfter.caption}</p>
-          <a className="chapter-text-link before-after__source" href={beforeAfter.sourceUrl} target="_blank" rel="noopener noreferrer">
-            Оригинал во ВКонтакте
-          </a>
         </div>
         <figure className="before-after__figure">
           <div className="before-after__stage" style={split}>

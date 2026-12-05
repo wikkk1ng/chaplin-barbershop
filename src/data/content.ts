@@ -61,7 +61,6 @@ export const business = {
   phoneHref: 'tel:+79651116776',
   bookingUrl: 'https://dikidi.online/289341',
   vkUrl: 'https://vk.ru/chaplin_barbershop',
-  workExampleUrl: 'https://vk.ru/wall-187314488_1638',
   mapUrl: 'https://yandex.ru/maps/org/chaplin/124505783057/',
   routeUrl: 'https://yandex.ru/maps/?rtext=~54.306192%2C48.351671&rtt=auto',
   hours: 'Ежедневно с 10:00 до 20:00' as string | null,
@@ -245,7 +244,6 @@ export const beforeAfter = {
   before: chaplinPhoto('gallery/vk-before-1590', [360, 600], 750, 'Клиент CHAPLIN до завивки волос', vkPost(1590)),
   after: chaplinPhoto('gallery/vk-after-1590', [360, 600], 750, 'Тот же клиент CHAPLIN после завивки волос', vkPost(1590)),
   caption: 'Химическая завивка',
-  sourceUrl: vkPost(1590),
 }
 
 export const reviews: Review[] = []

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { business, gallery } from './data/content'
+import { gallery } from './data/content'
 import { filmSheetOrigins, mountSwipeSheet } from './filmSheetMotion'
 import './FilmStripGallery.css'
 
@@ -297,11 +297,6 @@ export function FilmStripGallery() {
         <div className="film-scene__sources">
           {frameCount > 1 && <button className="film-scene__source-link film-scene__sheet-link" type="button" onClick={showContactSheet}>Ко всем работам</button>}
           {hasOnlyIllustrations && <p className="film-scene__credit">Иллюстративные кадры барберинга</p>}
-          {business.workExampleUrl && (
-            <a className="film-scene__source-link" href={business.workExampleUrl} target="_blank" rel="noreferrer">
-              Работа Кирилла во ВКонтакте
-            </a>
-          )}
         </div>
         <div
           className="film-scene__progress"
