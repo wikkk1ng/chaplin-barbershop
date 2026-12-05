@@ -9,10 +9,10 @@ export type EditorialImage = {
   focalPoint?: string
 }
 
-type MasterRate = {
-  masters: string[]
+type ServicePrice = {
   amount: number
-  from?: boolean
+  maxAmount?: number
+  from?: true
 }
 
 type ServiceOption = {
@@ -27,8 +27,8 @@ export type Service = {
   description?: string
   image: EditorialImage
 } & (
-  | { rates: MasterRate[]; options?: never }
-  | { rates?: never; options: ServiceOption[] }
+  | { price: ServicePrice; options?: never }
+  | { price?: never; options: ServiceOption[] }
 )
 
 export type Barber = {
@@ -122,50 +122,33 @@ export const services: Service[] = [
   {
     id: 'haircut',
     title: 'Мужская стрижка',
-    rates: [
-      { masters: ['Кирилл'], amount: 1500 },
-      { masters: ['Евгений', 'Илья'], amount: 1300 },
-      { masters: ['Диана'], amount: 800 },
-    ],
+    price: { amount: 800, maxAmount: 1500 },
     image: chaplinPhoto('services/dikidi-hair', [480, 960, 1023], 1024, 'Короткая мужская стрижка с укладкой в CHAPLIN', dikidiService(2087391)),
   },
   {
     id: 'beard',
     title: 'Оформление бороды',
-    rates: [
-      { masters: ['Кирилл'], amount: 1100 },
-      { masters: ['Евгений', 'Илья'], amount: 1000 },
-    ],
+    price: { amount: 1000, maxAmount: 1100 },
     image: chaplinPhoto('services/dikidi-beard', [384, 512], 768, 'Клиент CHAPLIN после оформления бороды', dikidiService(2090347)),
   },
   {
     id: 'cut-and-beard',
     title: 'Стрижка + борода',
-    rates: [
-      { masters: ['Кирилл'], amount: 2500 },
-      { masters: ['Евгений', 'Илья'], amount: 2200 },
-    ],
+    price: { amount: 2200, maxAmount: 2500 },
     image: chaplinPhoto('services/dikidi-combo', [480, 960, 1024], 1024, 'Стрижка и оформленная борода клиента CHAPLIN в профиль', dikidiService(2087393)),
   },
   {
     id: 'child',
     title: 'Детская стрижка',
     description: 'Для детей до 12 лет.',
-    rates: [
-      { masters: ['Кирилл'], amount: 1100 },
-      { masters: ['Евгений', 'Илья'], amount: 1000 },
-      { masters: ['Диана'], amount: 700 },
-    ],
+    price: { amount: 700, maxAmount: 1100 },
     image: chaplinPhoto('services/dikidi-child', [480, 960, 1024], 1024, 'Ребёнок после стрижки в CHAPLIN', dikidiService(2090363)),
   },
   {
     id: 'clipper',
     title: 'Стрижка машинкой',
     description: '2–3 насадки, без фейда с нуля.',
-    rates: [
-      { masters: ['Кирилл', 'Евгений', 'Илья'], amount: 900 },
-      { masters: ['Диана'], amount: 600, from: true },
-    ],
+    price: { amount: 600, from: true },
     image: chaplinPhoto('services/dikidi-clipper', [480, 960, 1024], 1024, 'Стрижка машинкой в CHAPLIN, вид со стороны затылка', dikidiService(2090339)),
   },
   {

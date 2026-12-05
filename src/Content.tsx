@@ -114,18 +114,14 @@ function priceSummary(service: (typeof services)[number]) {
     const max = Math.max(...service.options.map(({ amount, maxAmount }) => maxAmount ?? amount))
     return formatPrice(min, max)
   }
-  const { rates } = service
-  const amounts = rates.map(({ amount }) => amount)
-  const min = Math.min(...amounts)
-  const max = Math.max(...amounts)
-  if (rates.some(({ from }) => from)) return `от ${rubles.format(min)} ₽`
-  return formatPrice(min, max)
+  const { amount, maxAmount, from } = service.price
+  return `${from ? "от " : ""}${formatPrice(amount, maxAmount)}`
 }
 
 export function Services() {
   const [selected, setSelected] = useState(services[0]?.id ?? "")
   const [hovered, setHovered] = useState<string | null>(null)
-  const [expanded, setExpanded] = useState(services[0]?.id ?? "")
+  const [expanded, setExpanded] = useState("")
   const preview = hovered ?? selected
   const active = services.find((service) => service.id === preview)
 
@@ -140,6 +136,7 @@ export function Services() {
           <div className="services-copy">
             <ul className="service-list" onMouseLeave={() => setHovered(null)}>
               {services.map((service, index) => {
+                const hasDetails = Boolean(service.description || service.options?.length)
                 const open = expanded === service.id
                 return (
                   <li
@@ -152,11 +149,12 @@ export function Services() {
                     <button
                       type="button"
                       className="service-toggle"
-                      aria-expanded={open}
-                      aria-controls={"service-" + service.id}
+                      aria-expanded={hasDetails ? open : undefined}
+                      aria-controls={hasDetails ? "service-" + service.id : undefined}
+                      aria-pressed={hasDetails ? undefined : selected === service.id}
                       onClick={() => {
                         setSelected(service.id)
-                        setExpanded(open ? "" : service.id)
+                        setExpanded(hasDetails && !open ? service.id : "")
                         setHovered(null)
                       }}
                     >
@@ -164,22 +162,21 @@ export function Services() {
                       <span className="service-name">{service.title}</span>
                       <span className="service-price">{priceSummary(service)}</span>
                     </button>
-                    <div className="service-description" id={"service-" + service.id} hidden={!open}>
-                      {service.description && <p>{service.description}</p>}
-                      <dl className="service-rates">
-                        {service.options ? service.options.map(({ title, amount, maxAmount }) => (
-                          <div key={title}>
-                            <dt>{title}</dt>
-                            <dd>{formatPrice(amount, maxAmount)}</dd>
-                          </div>
-                        )) : service.rates.map(({ masters, amount, from }) => (
-                          <div key={masters.join(", ")}>
-                            <dt>{masters.join(", ")}</dt>
-                                <dd>{from ? "от " : ""}{formatPrice(amount)}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
+                    {hasDetails && (
+                      <div className="service-description" id={"service-" + service.id} hidden={!open}>
+                        {service.description && <p>{service.description}</p>}
+                        {service.options && (
+                          <dl className="service-rates">
+                            {service.options.map(({ title, amount, maxAmount }) => (
+                              <div key={title}>
+                                <dt>{title}</dt>
+                                <dd>{formatPrice(amount, maxAmount)}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        )}
+                      </div>
+                    )}
                   </li>
                 )
               })}
